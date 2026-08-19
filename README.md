@@ -2,6 +2,12 @@
 
 **Smart Assistive Navigation System for Visually Impaired Individuals**
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Platform: ESP32 | Arduino](https://img.shields.io/badge/Platform-ESP32%20%7C%20Arduino-00979D?logo=arduino&logoColor=white)](firmware/)
+[![Sensor: HC-SR04](https://img.shields.io/badge/Sensor-HC--SR04-16a34a)](docs/wiring.md)
+[![Telegram Notifications](https://img.shields.io/badge/Telegram-Notifications-26A5E4?logo=telegram&logoColor=white)](docs/telegram-setup.md)
+[![Firmware Compile](https://github.com/abhiramgangadharan07-crypto/SafeSteps/actions/workflows/compile.yml/badge.svg)](https://github.com/abhiramgangadharan07-crypto/SafeSteps/actions/workflows/compile.yml)
+
 Safe Steps is a low-cost wearable assistive device that helps visually impaired
 individuals detect obstacles and move more safely and independently. It uses an
 ESP32 and an HC-SR04 ultrasonic sensor to continuously measure the distance to
@@ -10,8 +16,26 @@ heartbeat-inspired **vibration pulses** and **voice alerts** sent to a
 smartphone via Telegram.
 
 > **Disclaimer:** Safe Steps is a prototype and an experimental assistive
-> device. It is NOT a replacement for a white cane, guide dog, or any other
+> device. It is **NOT** a replacement for a white cane, guide dog, or any other
 > established mobility aid.
+
+---
+
+## Table of Contents
+
+- [Features](#features)
+- [How It Works](#how-it-works)
+- [Heartbeat Vibration System](#heartbeat-vibration-system)
+- [Voice Alert System](#voice-alert-system)
+- [Hardware Components](#hardware-components)
+- [Tools & Software](#tools--software)
+- [Physical Arrangement](#physical-arrangement)
+- [Repository Structure](#repository-structure)
+- [Getting Started](#getting-started)
+- [Innovation](#innovation)
+- [Limitations](#limitations-current-prototype)
+- [Future Improvements](#future-improvements)
+- [License](#license)
 
 ---
 
@@ -29,14 +53,18 @@ smartphone via Telegram.
 
 ## How It Works
 
-```
-Obstacle → HC-SR04 → ESP32 → Vibration Motor (tactile feedback)
-                        │
-                        └──→ Wi-Fi → Telegram → Smartphone → MacroDroid
-                                                        │
-                                                    Text-to-Speech
-                                                        │
-                                                    TWS Earbuds → User
+```mermaid
+flowchart TD
+    A["Obstacle"] --> B["HC-SR04<br/>Ultrasonic Sensor"]
+    B --> C["ESP32<br/>Distance Calculation"]
+    C --> D["Vibration Motor<br/>Heartbeat Pulses"]
+    C --> E["Wi-Fi<br/>Telegram Alert"]
+    E --> F["Smartphone<br/>Telegram Notification"]
+    F --> G["MacroDroid<br/>Trigger + TTS"]
+    G --> H["Text-to-Speech<br/>Voice Alert"]
+    H --> I["TWS Earbuds"]
+    D --> J["User"]
+    I --> J
 ```
 
 ### Heartbeat Vibration System
@@ -96,6 +124,7 @@ Full parts list: [`hardware/bill-of-materials.md`](hardware/bill-of-materials.md
 | Telegram | Messaging channel (bot + phone app) |
 | MacroDroid | Android automation: notification → text-to-speech |
 | Android Text-to-Speech | Voice output (language adjustable) |
+| GitHub Actions | Automatic firmware compile check (CI) |
 
 ---
 
@@ -110,25 +139,34 @@ Pocket:    Smartphone (notifications + voice)
 
 The ultrasonic sensor faces forward, in the walking direction.
 
+See [`docs/usage-guide.md`](docs/usage-guide.md) for wearing and daily-use
+instructions.
+
 ---
 
 ## Repository Structure
 
 ```
 SafeSteps/
-├── README.md
-├── LICENSE
+├── README.md                     # This file
+├── LICENSE                       # MIT license
+├── .github/
+│   └── workflows/
+│       └── compile.yml           # CI: compiles firmware on push/PR
 ├── firmware/
-│   ├── SafeSteps.ino          # ESP32 main program
-│   ├── config.h               # All settings (Wi-Fi, Telegram, thresholds)
-│   └── README.md              # Flashing guide
+│   ├── SafeSteps.ino             # ESP32 main program
+│   ├── config.h                  # All settings (Wi-Fi, Telegram, thresholds)
+│   └── README.md                 # Flashing guide + threshold reference
 ├── docs/
-│   ├── wiring.md              # Circuit connections
-│   ├── telegram-setup.md      # Bot creation + chat ID
-│   ├── macrodroid-setup.md    # Voice alert automation
-│   └── troubleshooting.md     # Common issues + fixes
+│   ├── wiring.md                 # Circuit connections + diagram
+│   ├── telegram-setup.md         # Bot creation + chat ID
+│   ├── macrodroid-setup.md       # Voice alert automation
+│   ├── sensor-calibration.md     # Tuning thresholds and filtering readings
+│   ├── usage-guide.md            # Wearing, daily use, charging
+│   ├── faq.md                    # Frequently asked questions
+│   └── troubleshooting.md        # Common issues + fixes
 └── hardware/
-    └── bill-of-materials.md   # Parts list
+    └── bill-of-materials.md      # Parts list
 ```
 
 ---
@@ -139,6 +177,7 @@ SafeSteps/
 2. **Set up Telegram** — see [`docs/telegram-setup.md`](docs/telegram-setup.md)
 3. **Flash the firmware** — see [`firmware/README.md`](firmware/README.md)
 4. **Set up voice alerts** — see [`docs/macrodroid-setup.md`](docs/macrodroid-setup.md)
+5. **Tune the system** — see [`docs/sensor-calibration.md`](docs/sensor-calibration.md)
 
 ---
 
@@ -164,7 +203,7 @@ assistance, this creates a multimodal navigation system:
 - Wi-Fi communication can occasionally drop
 - Breadboard wiring is bulky and exposed
 
-See [`docs/troubleshooting.md`](docs/troubleshooting.md) for details.
+See [`docs/troubleshooting.md`](docs/troubleshooting.md) for details and fixes.
 
 ---
 

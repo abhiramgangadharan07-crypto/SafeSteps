@@ -4,6 +4,15 @@ MacroDroid converts the incoming Telegram notification into a spoken voice
 alert on the Android smartphone. The audio plays through the phone's speaker
 or your connected TWS earbuds.
 
+```mermaid
+flowchart LR
+    A["ESP32"] -->|"Telegram API"| B["Telegram Server"]
+    B -->|"Notification"| C["Android Smartphone"]
+    C --> D["MacroDroid<br/>Trigger: Notification Received"]
+    D --> E["Action: Text-to-Speech"]
+    E --> F["TWS Earbuds"]
+```
+
 ---
 
 ## 1. Install and Prepare

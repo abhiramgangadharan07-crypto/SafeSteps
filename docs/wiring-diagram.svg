@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#374151"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="30" y="40" font-size="18" font-weight="bold" fill="#111827">Safe Steps — Wiring Diagram</text>
+  <text x="30" y="60" font-size="12" fill="#6b7280">Prototype circuit: ESP32 · HC-SR04 ultrasonic sensor · BC548B vibration motor driver</text>
+
+  <!-- Power rails -->
+  <line x1="160" y1="110" x2="830" y2="110" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="170" y="102" font-size="12" font-weight="bold" fill="#dc2626">5 V</text>
+  <line x1="160" y1="560" x2="830" y2="560" stroke="#111827" stroke-width="2.5"/>
+  <text x="170" y="575" font-size="12" font-weight="bold" fill="#111827">GND</text>
+
+  <!-- Power bank -->
+  <rect x="40" y="150" width="120" height="80" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="100" y="190" font-size="13" font-weight="bold" fill="#92400e" text-anchor="middle">Power Bank</text>
+  <text x="100" y="208" font-size="11" fill="#92400e" text-anchor="middle">5 V USB</text>
+  <line x1="160" y1="150" x2="160" y2="110" stroke="#374151" stroke-width="2"/>
+  <circle cx="160" cy="110" r="2.5" fill="#dc2626"/>
+
+  <!-- ESP32 -->
+  <rect x="260" y="210" width="170" height="160" rx="8" fill="#e8f1ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="345" y="238" font-size="14" font-weight="bold" fill="#1e3a8a" text-anchor="middle">ESP32</text>
+  <text x="345" y="256" font-size="11" fill="#1e3a8a" text-anchor="middle">Dev Board</text>
+
+  <!-- ESP32 power -->
+  <line x1="345" y1="110" x2="345" y2="210" stroke="#374151" stroke-width="2"/>
+  <text x="352" y="160" font-size="11" fill="#374151">5 V</text>
+  <line x1="345" y1="370" x2="345" y2="560" stroke="#374151" stroke-width="2"/>
+  <text x="352" y="540" font-size="11" fill="#374151">GND</text>
+
+  <!-- ESP32 pins -->
+  <rect x="430" y="226" width="10" height="18" fill="#2563eb"/>
+  <text x="444" y="239" font-size="12" fill="#111827">GPIO 4 · TRIG</text>
+  <rect x="430" y="276" width="10" height="18" fill="#2563eb"/>
+  <text x="444" y="289" font-size="12" fill="#111827">GPIO 5 · ECHO</text>
+  <rect x="430" y="326" width="10" height="18" fill="#2563eb"/>
+  <text x="444" y="339" font-size="12" fill="#111827">GPIO 2 · MOTOR</text>
+
+  <!-- HC-SR04 -->
+  <rect x="640" y="170" width="210" height="150" rx="8" fill="#e6f7e9" stroke="#16a34a" stroke-width="2"/>
+  <text x="745" y="242" font-size="14" font-weight="bold" fill="#14532d" text-anchor="middle">HC-SR04</text>
+  <text x="745" y="260" font-size="11" fill="#14532d" text-anchor="middle">Ultrasonic</text>
+  <circle cx="825" cy="215" r="20" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="825" y="221" font-size="13" font-weight="bold" fill="#16a34a" text-anchor="middle">T</text>
+  <circle cx="825" cy="295" r="20" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="825" y="301" font-size="13" font-weight="bold" fill="#16a34a" text-anchor="middle">R</text>
+
+  <!-- HC-SR04 pins -->
+  <rect x="630" y="186" width="10" height="18" fill="#16a34a"/>
+  <rect x="630" y="226" width="10" height="18" fill="#16a34a"/>
+  <rect x="755" y="152" width="10" height="18" fill="#16a34a"/>
+  <rect x="755" y="302" width="10" height="18" fill="#16a34a"/>
+
+  <!-- TRIG wire -->
+  <polyline points="440,235 480,235 480,195 640,195" fill="none" stroke="#374151" stroke-width="2"/>
+
+  <!-- ECHO wire + voltage divider -->
+  <polyline points="440,285 505,285" fill="none" stroke="#374151" stroke-width="2"/>
+  <circle cx="505" cy="285" r="2.5" fill="#374151"/>
+  <polyline points="505,285 515,273 525,297 535,273 545,297 555,273 565,285" fill="none" stroke="#b45309" stroke-width="2.5"/>
+  <text x="530" y="270" font-size="11" fill="#b45309">R1 1 kΩ</text>
+  <polyline points="565,285 610,285 610,235 640,235" fill="none" stroke="#374151" stroke-width="2"/>
+  <polyline points="510,285 510,335" fill="none" stroke="#374151" stroke-width="2"/>
+  <polyline points="510,335 498,345 522,355 498,365 522,375 498,385 522,395 498,405 522,415 498,425 522,435 498,445 510,455" fill="none" stroke="#b45309" stroke-width="2.5"/>
+  <text x="528" y="398" font-size="11" fill="#b45309">R2 2 kΩ</text>
+  <polyline points="510,455 510,560" fill="none" stroke="#374151" stroke-width="2"/>
+  <circle cx="510" cy="560" r="2.5" fill="#111827"/>
+
+  <!-- HC-SR04 power -->
+  <polyline points="760,152 760,110" fill="none" stroke="#374151" stroke-width="2"/>
+  <circle cx="760" cy="110" r="2.5" fill="#dc2626"/>
+  <polyline points="760,320 760,560" fill="none" stroke="#374151" stroke-width="2"/>
+  <circle cx="760" cy="560" r="2.5" fill="#111827"/>
+
+  <!-- MOTOR driver -->
+  <polyline points="440,335 560,335" fill="none" stroke="#374151" stroke-width="2"/>
+  <polyline points="560,335 570,323 580,347 590,323 600,347 610,323 620,335" fill="none" stroke="#b45309" stroke-width="2.5"/>
+  <text x="585" y="320" font-size="11" fill="#b45309">Rb 1 kΩ</text>
+  <polyline points="620,335 700,335 700,460 774,460" fill="none" stroke="#374151" stroke-width="2"/>
+
+  <!-- Flyback diode D1 -->
+  <polyline points="800,110 800,245" fill="none" stroke="#374151" stroke-width="2"/>
+  <line x1="790" y1="255" x2="810" y2="255" stroke="#dc2626" stroke-width="2.5"/>
+  <polygon points="790,265 810,265 800,255" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <polyline points="800,265 800,395" fill="none" stroke="#374151" stroke-width="2"/>
+  <text x="818" y="262" font-size="11" fill="#dc2626">D1 1N4007</text>
+
+  <!-- Vibration motor -->
+  <rect x="750" y="395" width="100" height="40" rx="4" fill="#fde8e8" stroke="#dc2626" stroke-width="2"/>
+  <text x="800" y="420" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">MOTOR</text>
+  <text x="856" y="418" font-size="11" fill="#111827">Vibration Motor</text>
+
+  <!-- BC548B transistor -->
+  <line x1="800" y1="435" x2="800" y2="434" stroke="#374151" stroke-width="2"/>
+  <circle cx="800" cy="460" r="26" fill="#f3f4f6" stroke="#111827" stroke-width="2"/>
+  <text x="830" y="464" font-size="12" font-weight="bold" fill="#111827">BC548B NPN</text>
+  <line x1="800" y1="486" x2="800" y2="560" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+  <circle cx="800" cy="560" r="2.5" fill="#111827"/>
+</svg>

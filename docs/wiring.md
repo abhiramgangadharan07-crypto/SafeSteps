@@ -3,6 +3,12 @@
 Complete circuit connections for the Safe Steps prototype. All values match the
 pins defined in `firmware/config.h`.
 
+## Circuit Diagram
+
+<img src="wiring-diagram.svg" alt="Safe Steps wiring diagram" width="900">
+
+*Note: if the diagram does not render, open `wiring-diagram.svg` directly.*
+
 ---
 
 ## 1. HC-SR04 Ultrasonic Sensor → ESP32
@@ -48,18 +54,6 @@ NPN transistor switches the motor instead.
 | Motor other terminal | 5 V |
 | BC548B **emitter** | GND |
 | Motor terminals | Optional 1N4007 flyback diode across them (cathode to 5 V) to suppress voltage spikes from the motor |
-
-```
-     5V ──┬──────────────┐
-          │             ┌┴┐  (flyback diode,
-        MOTOR +         └┬┘   cathode toward 5V)
-          │
-      MOTOR − ──── BC548B collector
-                  │
-        GPIO 2 ──[1kΩ]── BC548B base
-                  │
-          BC548B emitter ── GND
-```
 
 The firmware toggles GPIO 2 to produce the heartbeat pulse pattern. The
 resistor value between GPIO and base can be adjusted; 1 kΩ is a safe starting

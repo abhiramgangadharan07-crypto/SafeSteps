@@ -2,6 +2,10 @@
 
 ESP32 Arduino firmware for the Safe Steps assistive navigation system.
 
+> The firmware is automatically compiled by GitHub Actions on every push/PR
+> (`../.github/workflows/compile.yml`) — a green badge in the main README means
+> the code builds.
+
 ## Project Structure
 
 ```
@@ -81,3 +85,6 @@ never runs continuously, even at very close range — only faster.
 
 The smartphone voice output language is configured separately in MacroDroid /
 Android TTS (see `../docs/macrodroid-setup.md`).
+
+For tuning thresholds to your environment, see
+[`../docs/sensor-calibration.md`](../docs/sensor-calibration.md).
