@@ -1,0 +1,17 @@
+# Arduino / PlatformIO build artifacts
+build/
+dist/
+*.o
+*.elf
+*.bin
+*.hex
+*.pde
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Personal configuration
+firmware/config.local.h
